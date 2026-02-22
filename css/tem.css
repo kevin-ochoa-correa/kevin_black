@@ -1,0 +1,409 @@
+/* ==========================================================================
+   INTERFAZ KEVIN BLACK x GHIBLI FEST (VERSION MEGA-POSTER)
+   ========================================================================== */
+
+:root {
+    --accent: #00f2ff;
+    --accent-glow: rgba(0, 242, 255, 0.4);
+    --red: #ff003c;
+    --red-glow: rgba(255, 0, 60, 0.4);
+    --bg: #0a0a0a;
+    --text: #ffffff;
+    --subtext: #a0a0a0;
+    --transition-smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+
+/* --- HEADER DINÁMICO --- */
+
+.ghibli-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.logo span {
+    color: var(--red);
+    text-shadow: 0 0 15px var(--red-glow);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--subtext);
+    font-size: 0.75rem;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 3px;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent-glow);
+}
+
+
+/* --- HERO MONITOR --- */
+
+.hero-monitor {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5%;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.2s ease, opacity 0.8s ease;
+    z-index: -2;
+    transform: scale(1.05);
+}
+
+.monitor-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 40%, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.5) 50%, rgba(10, 10, 10, 0.9) 100%);
+    z-index: -1;
+}
+
+.hero-content {
+    width: 100%;
+    z-index: 10;
+    margin-top: 60px;
+}
+
+h1 {
+    font-family: 'Orbitron';
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin: 10px 0;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+#mainDesc {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    color: var(--subtext);
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+
+/* --- CARRUSEL GIGANTE (ESTILO CELULAR) --- */
+
+.season-carousel {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0 50px 0;
+    /* Comportamiento de Celular */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    /* Limpieza visual */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.season-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Chrome/Safari */
+
+.poster-card {
+    min-width: 300px;
+    /* Súper ancho */
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    scroll-snap-align: start;
+    /* Imanación */
+}
+
+.poster-card img {
+    width: 100%;
+    height: 450px;
+    /* Altura imponente */
+    object-fit: cover;
+    border-radius: 15px;
+    /* SIN FILTROS (Colores originales) */
+    filter: none;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition-smooth);
+}
+
+.poster-card span {
+    display: block;
+    font-family: 'Orbitron';
+    font-size: 0.8rem;
+    margin-top: 15px;
+    color: var(--subtext);
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+
+/* HOVER & ACTIVE */
+
+.poster-card:hover {
+    transform: translateY(-15px) scale(1.02);
+}
+
+.poster-card:hover img,
+.poster-card.active img {
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px rgba(0, 242, 255, 0.3);
+}
+
+.poster-card.active span {
+    color: var(--accent);
+    text-shadow: 0 0 8px var(--accent-glow);
+}
+
+
+/* --- EFECTO DE BORDE OSCURO (VIGNETTE) --- */
+
+.hero-monitor::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Crea un marco oscuro degradado hacia el centro */
+    background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+    pointer-events: none;
+    /* Para que puedas seguir haciendo click en los posters */
+    z-index: 5;
+}
+
+
+/* --- ACTUALIZACIÓN DEL OVERLAY PARA MÁS CONTRASTE --- */
+
+.monitor-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradiente que oscurece la parte inferior para que el carrusel resalte */
+    background: linear-gradient(to right, rgba(10, 10, 10, 0.9) 10%, transparent 60%), linear-gradient(to top, rgba(10, 10, 10, 1) 0%, transparent 40%);
+    z-index: -1;
+}
+
+
+/* --- MEJORA DEL CONTENEDOR HERO --- */
+
+.hero-content {
+    width: 100%;
+    z-index: 10;
+    margin-top: 40px;
+    /* Un pequeño resplandor para separar el texto del fondo oscuro */
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+}
+
+
+/* --- AJUSTE DE LOS POSTERS --- */
+
+.poster-card img {
+    /* ... (mantener lo anterior) ... */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    /* Borde un poco más definido */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    /* Sombra más pesada */
+}
+
+
+.boton-comic {
+    margin: 20px 0; /* Separa los botones del texto y de las tarjetas */
+    display: flex;
+    gap: 15px;      /* Espacio entre los dos botones */
+}
+
+
+/* ==========================================================================
+   SISTEMA RESPONSIVE: KEVIN BLACK x GHIBLI
+   ========================================================================== */
+
+
+/* 1. ULTRA HD / 4K (Desde 2500px) */
+
+@media (min-width: 2500px) {
+    .ghibli-header {
+        padding: 40px 8%;
+    }
+    .logo {
+        font-size: 2.5rem;
+    }
+    .nav-menu {
+        gap: 80px;
+    }
+    .nav-menu a {
+        font-size: 1.2rem;
+    }
+    .hero-content {
+        margin-top: 100px;
+    }
+    h1 {
+        font-size: 8rem;
+    }
+    #mainDesc {
+        font-size: 2rem;
+        max-width: 1000px;
+    }
+    .poster-card {
+        min-width: 500px;
+    }
+    .poster-card img {
+        height: 750px;
+        border-width: 4px;
+    }
+    .poster-card span {
+        font-size: 1.5rem;
+        margin-top: 30px;
+    }
+}
+
+
+/* 2. LAPTOPS Y TABLETS (Hasta 1100px) */
+
+@media (max-width: 1100px) {
+    .nav-menu {
+        gap: 25px;
+    }
+    .poster-card {
+        min-width: 260px;
+    }
+    .poster-card img {
+        height: 380px;
+    }
+}
+
+
+/* 3. MÓVILES Y TABLETS VERTICALES (Hasta 850px) */
+
+@media (max-width: 850px) {
+    .ghibli-header {
+        padding: 20px 5%;
+    }
+    /* Ocultamos menú extendido o lo simplificamos */
+    .nav-menu {
+        display: none;
+        /* Idealmente aquí pondrías un menú hamburguesa */
+    }
+    .hero-monitor {
+        justify-content: flex-start;
+        /* Subimos el contenido */
+        padding-top: 120px;
+    }
+    .hero-content {
+        text-align: center;
+    }
+    #mainDesc {
+        margin: 0 auto 30px;
+        font-size: 1rem;
+    }
+    /* Carrusel optimizado para Touch */
+    .season-carousel {
+        padding: 10px 0 40px 0;
+        gap: 15px;
+        margin: 0 -5%;
+        /* Extiende el carrusel hasta los bordes del móvil */
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+    .poster-card {
+        min-width: 200px;
+        /* Tamaño ideal para móvil */
+    }
+    .poster-card img {
+        height: 300px;
+        border-radius: 10px;
+    }
+}
+
+
+/* 4. MÓVILES PEQUEÑOS (Hasta 480px) */
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1rem;
+        letter-spacing: 3px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .poster-card {
+        min-width: 160px;
+    }
+    .poster-card img {
+        height: 240px;
+    }
+    .poster-card span {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* --- AJUSTE DE ACCESIBILIDAD PARA EL CARROUSEL --- */
+
+@media (hover: none) {
+    /* En dispositivos táctiles, permitimos que la barra de scroll 
+       sea un poco más visible o facilitamos el deslizamiento */
+    .season-carousel {
+        scrollbar-width: thin;
+    }
+}

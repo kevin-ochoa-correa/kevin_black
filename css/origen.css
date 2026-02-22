@@ -1,0 +1,298 @@
+/* =============================================
+   1. CONFIGURACIÓN, FUENTES Y VARIABLES
+   ============================================= */
+
+@import url("origen.css");
+@import url("/font/PRINP___.ttf");
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Rajdhani:wght@400;600;700&display=swap');
+:root {
+    --red-neon: #74281b;
+    --red-glow: rgba(116, 40, 27, 0.4);
+    /* Ajustado para que combine con el neon */
+    --dark-void: #ffffff;
+    --glass: rgba(0, 0, 0, 0.05);
+    /* Un glass oscuro para fondo blanco */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Rajdhani', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--dark-void);
+}
+
+
+/* =============================================
+   2. ESTRUCTURA PRINCIPAL (DESKTOP BASE)
+   ============================================= */
+
+.char-wrapper {
+    background: url("https://i.pinimg.com/1200x/8f/06/f7/8f06f763ecc2413e51c6e6d1d747ec9e.jpg") center/cover no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 60px 5%;
+}
+
+.bg-overlay-text {
+    position: absolute;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(7, 213, 250, 0.1);
+    z-index: 0;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.char-container-premium {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    width: 100%;
+    max-width: 1300px;
+    align-items: center;
+}
+
+
+/* =============================================
+   3. VISUALES Y EFECTO ESCANEO
+   ============================================= */
+
+.visual-frame {
+    position: relative;
+    width: 100%;
+}
+
+.scanner-container {
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.character-img {
+    width: 100%;
+    display: block;
+    filter: grayscale(0.2) contrast(1.1);
+}
+
+.scan-glow {
+    position: absolute;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, var(--red-glow), transparent);
+    z-index: 2;
+    animation: scanning 4s infinite linear;
+}
+
+@keyframes scanning {
+    0% {
+        top: -20%;
+    }
+    100% {
+        top: 120%;
+    }
+}
+
+
+/* --- HUD --- */
+
+.hud-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--red-neon);
+    z-index: 4;
+}
+
+.top-left {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.bottom-right {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+.rank-badge {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    background: var(--red-neon);
+    padding: 10px 25px;
+    transform: skewX(-15deg);
+    color: #fff;
+    box-shadow: 5px 5px 0 #000;
+}
+
+
+/* =============================================
+   4. CONTENIDOS Y TEXTOS
+   ============================================= */
+
+.title-section h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 5rem;
+    line-height: 0.9;
+    margin: 15px 0;
+}
+
+.hollow {
+    color: unset;
+    -webkit-text-stroke: 1.5px #000;
+}
+
+.meta-data .id {
+    color: var(--red-neon);
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.red-divider {
+    width: 80px;
+    height: 4px;
+    background: var(--red-neon);
+    margin: 10px 0;
+}
+
+.biography-box {
+    background: var(--glass);
+    padding: 30px;
+    border-left: 4px solid var(--red-neon);
+    backdrop-filter: blur(20px);
+    margin: 30px 0;
+}
+
+.biography-box p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #fffafa;
+    /* Oscurecido para legibilidad sobre blanco */
+}
+
+.abilities-footer {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.ability-card {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+
+/* =============================================
+   5. SISTEMA RESPONSIVE (MEDIA QUERIES)
+   ============================================= */
+
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+    .char-container-premium {
+        gap: 40px;
+    }
+}
+
+
+/* MÓVILES (LAYOUT VERTICAL) */
+
+@media (max-width: 850px) {
+    .char-wrapper {
+        padding: 80px 20px 40px;
+    }
+    .char-container-premium {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        text-align: center;
+    }
+    .visual-frame {
+        margin: 0 auto;
+        order: 1;
+    }
+    .title-section {
+        order: 2;
+    }
+    .red-divider {
+        margin: 15px auto;
+    }
+    .biography-box {
+        border-left: none;
+        border-top: 4px solid var(--red-neon);
+        text-align: left;
+    }
+    .abilities-footer {
+        justify-content: center;
+    }
+}
+
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 480px) {
+    .title-section h1 {
+        font-size: 2.2rem;
+    }
+    .rank-badge {
+        transform: skewX(-10deg) scale(0.8);
+        right: 0;
+    }
+}
+
+
+/* MONITORES 4K */
+
+@media (min-width: 2500px) {
+    .char-container-premium {
+        max-width: 2200px;
+        gap: 120px;
+    }
+    .title-section h1 {
+        font-size: 10rem;
+    }
+    .biography-box p {
+        font-size: 2.2rem;
+        max-width: 1100px;
+    }
+    .hud-corner {
+        width: 50px;
+        height: 50px;
+        border-width: 5px;
+    }
+    .rank-badge {
+        padding: 30px 60px;
+        bottom: -30px;
+        right: -30px;
+    }
+    .rank-value {
+        font-size: 3.5rem;
+    }
+    .ability-card {
+        font-size: 1.8rem;
+        padding: 30px 50px;
+        border-width: 3px;
+    }
+}

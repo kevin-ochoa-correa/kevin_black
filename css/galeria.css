@@ -1,0 +1,247 @@
+:root {
+    --neon-red: #c40000;
+    --dark-void: #050505;
+}
+
+.red-text {
+    color: rgb(255, 255, 255);
+}
+
+.gallery-section-premium {
+    width: 100%;
+    /* Sin max-width como pediste */
+    /*imagen de fondo epico*/
+    background: url('https://i.pinimg.com/1200x/65/5d/7c/655d7c0f581ea73fb7e49b9fc13f47a6.jpg') no-repeat center center/cover;
+    padding: 80px 4%;
+    box-sizing: border-box;
+}
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: white;
+    margin: 0;
+}
+
+.data-tag {
+    font-family: 'Rajdhani', sans-serif;
+    color: beige;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+
+/* --- GRID DINÁMICO --- */
+
+.gallery-grid-dynamic {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-auto-rows: 250px;
+    grid-auto-flow: dense;
+    /* Rellena huecos automáticamente */
+    gap: 20px;
+}
+
+.gallery-item-pro {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* Modificadores de tamaño para que se vea Pro */
+
+.tall {
+    grid-row: span 2;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+.gallery-item-pro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s all ease;
+}
+
+
+/* --- EFECTO HOVER --- */
+
+.gallery-item-pro:hover {
+    z-index: 10;
+    transform: scale(1.02);
+    border-color: var(--neon-red);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-item-pro:hover img {
+    filter: grayscale(0) contrast(1);
+    transform: scale(1.1) rotate(1deg);
+}
+
+
+/* Capa de Información al pasar el mouse */
+
+.item-overlay {
+    position: absolute;
+    bottom: -100%;
+    /* Oculto */
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, var(--neon-red), transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: bottom 0.4s ease;
+}
+
+.gallery-item-pro:hover .item-overlay {
+    bottom: 0;
+}
+
+.img-id {
+    font-size: 0.7rem;
+    font-family: 'Orbitron';
+    color: white;
+    opacity: 0.8;
+}
+
+.item-overlay h3 {
+    margin: 5px 0 0;
+    font-family: 'Rajdhani';
+    font-size: 1.5rem;
+    color: white;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+
+/* =============================================
+   SISTEMA RESPONSIVE: GALERÍA DINÁMICA
+   ============================================= */
+
+
+/* 1. AJUSTES BASE (Escritorio / Pantallas Grandes) */
+
+.gallery-grid-dynamic {
+    display: grid;
+    /* Ajustamos el minmax para que no sea tan rígido */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    grid-auto-rows: 250px;
+    grid-auto-flow: dense;
+    gap: 20px;
+}
+
+
+/* 2. PANTALLAS 4K (Desde 2500px) */
+
+@media (min-width: 2500px) {
+    .gallery-section-premium {
+        padding: 120px 8%;
+    }
+    .section-title {
+        font-size: 5rem;
+    }
+    .gallery-grid-dynamic {
+        grid-auto-rows: 450px;
+        /* Celdas mucho más grandes */
+        gap: 40px;
+    }
+    .item-overlay h3 {
+        font-size: 2.5rem;
+    }
+}
+
+
+/* 3. TABLETS (Hasta 1024px) */
+
+@media (max-width: 1024px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    .gallery-grid-dynamic {
+        grid-auto-rows: 200px;
+        /* Reducimos altura para tablets */
+        gap: 15px;
+    }
+    /* En tablets evitamos que las imágenes 'wide' rompan el ancho si hay pocas columnas */
+    .wide {
+        grid-column: span 1;
+    }
+    .tall {
+        grid-row: span 2;
+    }
+}
+
+
+/* 4. MÓVILES (Hasta 768px) */
+
+@media (max-width: 768px) {
+    .gallery-section-premium {
+        background-image: url("https://i.pinimg.com/736x/17/84/74/17847459009c863720a77cf17f937167.jpg");
+        padding: 40px 15px;
+    }
+    .gallery-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .gallery-grid-dynamic {
+        /* Bajamos el mínimo para que entren 2 columnas en algunos móviles o 1 completa */
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-auto-rows: 180px;
+        gap: 10px;
+    }
+    /* Forzamos que nada sea más ancho que la pantalla */
+    .wide {
+        grid-column: span 1;
+    }
+    .tall {
+        grid-row: span 1;
+    }
+    /* En móvil es mejor que sean uniformes para no crear huecos */
+    .item-overlay {
+        height: 60%;
+        /* Más alto en móvil para facilitar lectura */
+        padding: 10px;
+    }
+    .item-overlay h3 {
+        font-size: 1.1rem;
+    }
+}
+
+
+/* 5. MÓVILES MUY PEQUEÑOS (Hasta 400px) */
+
+@media (max-width: 400px) {
+    .gallery-grid-dynamic {
+        grid-template-columns: 1fr;
+        /* Una sola columna pura */
+        grid-auto-rows: 250px;
+    }
+    .tall,
+    .wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}

@@ -1,0 +1,265 @@
+/* --- CONTENEDOR MAESTRO --- */
+
+.social-command-center {
+    padding: 100px 5%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+}
+
+.hud-main-frame {
+    background: rgba(15, 15, 15, 0.95);
+    border: 2px solid rgba(0, 242, 255, 0.2);
+    border-radius: 40px;
+    padding: 60px;
+    position: relative;
+    width: 100%;
+    /* Recorte de esquinas HUD */
+    clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%);
+}
+
+
+/* --- DECORACIONES HUD --- */
+
+.hud-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+}
+
+.top-left {
+    top: 0;
+    left: 0;
+    border-top: 4px solid #ff003c;
+    border-left: 4px solid #ff003c;
+    border-radius: 40px 0 0 0;
+}
+
+.bottom-right {
+    bottom: 0;
+    right: 0;
+    border-bottom: 4px solid #00f2ff;
+    border-right: 4px solid #00f2ff;
+    border-radius: 0 0 40px 0;
+}
+
+
+/* --- HEADER --- */
+
+.hud-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 50px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.online-indicator {
+    width: 15px;
+    height: 15px;
+    background: #00f2ff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00f2ff;
+    animation: blink 2s infinite;
+}
+
+
+/* --- GRID DE REDES --- */
+
+.social-grid-v2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.social-box {
+    display: flex;
+    align-items: center;
+    padding: 25px 35px;
+    border-radius: 20px;
+    position: relative;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* --- GRADIENTES --- */
+
+.discord-v2 {
+    background: linear-gradient(90deg, #404eed 0%, #2c316d 100%);
+}
+
+.instagram-v2 {
+    background: linear-gradient(90deg, #f09433 0%, #dc2743 50%, #bc1888 100%);
+}
+
+.youtube-v2 {
+    background: linear-gradient(90deg, #ff0000 0%, #990000 100%);
+}
+
+.twitter-v2 {
+    background: linear-gradient(90deg, #000000 0%, #000000 100%);
+}
+
+.box-icon {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-right: 25px;
+}
+
+.box-content h4 {
+    font-family: 'Orbitron';
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.box-content p {
+    font-family: 'Rajdhani';
+    margin: 5px 0 0;
+    opacity: 0.8;
+}
+
+
+/* --- BOTÓN FOLLOW --- */
+
+.follow-btn {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Orbitron';
+    font-size: 0.7rem;
+    padding: 10px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.follow-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.1);
+}
+
+.social-box:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ANIMACIÓN */
+
+@keyframes blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+
+/* =============================================
+   SISTEMA RESPONSIVE: SOCIAL COMMAND CENTER
+   ============================================= */
+
+
+/* 1. MONITORES ULTRA-WIDE / 4K (Desde 2500px) */
+
+@media (min-width: 2500px) {
+    .hud-main-frame {
+        max-width: 1800px;
+        padding: 100px;
+        border-width: 4px;
+    }
+    .hud-header h2 {
+        font-size: 3.5rem;
+    }
+    .box-content h4 {
+        font-size: 2rem;
+    }
+    .box-content p {
+        font-size: 1.4rem;
+    }
+    .follow-btn {
+        font-size: 1.2rem;
+        padding: 20px 40px;
+    }
+}
+
+
+/* 2. TABLETS Y LAPTOPS (Hasta 1100px) */
+
+@media (max-width: 1100px) {
+    .hud-main-frame {
+        padding: 40px;
+        clip-path: polygon(5% 0, 95% 0, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0 95%, 0 5%);
+    }
+    .social-box {
+        padding: 20px;
+    }
+}
+
+
+/* 3. MÓVILES (Layout de 1 Columna) */
+
+@media (max-width: 850px) {
+    .social-command-center {
+        padding: 40px 15px;
+    }
+    .hud-main-frame {
+        padding: 40px 20px;
+        /* Simplificamos el clip-path para ganar espacio interno */
+        clip-path: polygon(0 5%, 5% 0, 95% 0, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0 95%);
+    }
+    .social-grid-v2 {
+        grid-template-columns: 1fr;
+        /* Una sola columna */
+        gap: 15px;
+    }
+    .hud-header {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+    .social-box {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 15px 20px;
+    }
+    .box-icon {
+        font-size: 2rem;
+        margin-right: 15px;
+    }
+    .follow-btn {
+        padding: 8px 12px;
+        font-size: 0.6rem;
+    }
+}
+
+
+/* 4. MÓVILES PEQUEÑOS (Hasta 450px) */
+
+@media (max-width: 450px) {
+    /* En pantallas muy pequeñas quitamos el clip-path para evitar errores visuales */
+    .hud-main-frame {
+        clip-path: none;
+        border-radius: 20px;
+        padding: 30px 15px;
+    }
+    .social-box {
+        flex-wrap: wrap;
+        /* Permite que el botón baje si el nombre es largo */
+        gap: 10px;
+    }
+    .follow-btn {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+    .box-content h4 {
+        font-size: 1rem;
+    }
+}

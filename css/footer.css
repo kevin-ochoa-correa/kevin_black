@@ -1,0 +1,211 @@
+/* --- ESTILO DEL FOOTER ÉPICO --- */
+
+.epic-footer {
+    position: relative;
+    padding: 80px 5% 40px;
+    background: #050505;
+    color: #fff;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0, 242, 255, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* --- LOGO CON GLITCH --- */
+
+.footer-logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.footer-logo h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 12px;
+    margin: 0;
+    font-weight: 900;
+}
+
+.footer-logo h2 span {
+    color: var(--red);
+    text-shadow: 0 0 20px var(--red-glow);
+}
+
+.footer-logo .subtitle {
+    font-family: 'Rajdhani';
+    font-size: 0.8rem;
+    letter-spacing: 5px;
+    color: #555;
+    margin-top: 10px;
+}
+
+
+/* --- DIVISOR TECNOLÓGICO --- */
+
+.footer-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 40px;
+}
+
+.footer-divider .line {
+    height: 1px;
+    flex-grow: 1;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.footer-divider .diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+
+/* --- INFO INFERIOR --- */
+
+.footer-bottom {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+}
+
+.copyright p {
+    font-family: 'Inter';
+    font-size: 0.65rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.system-status {
+    display: flex;
+    gap: 30px;
+}
+
+.system-status .code {
+    font-family: 'Orbitron';
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: #fffefe;
+}
+
+
+/* =============================================
+   SISTEMA RESPONSIVE: EPIC FOOTER
+   ============================================= */
+
+
+/* 1. MONITORES 4K (Desde 2500px) */
+
+@media (min-width: 2500px) {
+    .epic-footer {
+        padding: 120px 10% 60px;
+    }
+    .footer-logo h2 {
+        font-size: 5rem;
+        letter-spacing: 20px;
+    }
+    .footer-logo .subtitle {
+        font-size: 1.5rem;
+    }
+    .footer-divider {
+        max-width: 1400px;
+        gap: 40px;
+    }
+    .footer-divider .diamond {
+        width: 20px;
+        height: 20px;
+    }
+    .copyright p,
+    .system-status .code {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* 2. TABLETS (Hasta 1024px) */
+
+@media (max-width: 1024px) {
+    .footer-logo h2 {
+        font-size: 2rem;
+        letter-spacing: 8px;
+    }
+    .footer-divider {
+        max-width: 90%;
+    }
+}
+
+
+/* 3. MÓVILES (Layout Vertical) */
+
+@media (max-width: 768px) {
+    .epic-footer {
+        padding: 60px 5% 30px;
+    }
+    .footer-logo h2 {
+        font-size: 1.5rem;
+        letter-spacing: 5px;
+    }
+    /* Convertimos el bottom a vertical */
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    .system-status {
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        /* Evita que los códigos se salgan de la pantalla */
+    }
+    .footer-divider .line {
+        opacity: 0.5;
+    }
+}
+
+
+/* 4. MÓVILES PEQUEÑOS (Hasta 450px) */
+
+@media (max-width: 450px) {
+    .footer-logo h2 {
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+    }
+    .footer-logo .subtitle {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+    }
+    .system-status {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .copyright p {
+        font-size: 0.55rem;
+        line-height: 1.4;
+    }
+}

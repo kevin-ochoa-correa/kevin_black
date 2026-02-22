@@ -1,0 +1,149 @@
+/* ==========================================================================
+   SECCIÓN: MOMENTOS ÉPICOS (OPTIMIZACIÓN DE RENDIMIENTO)
+   ========================================================================== */
+
+.epic-moments-section {
+    width: 100%;
+    background: #020202;
+    padding: 80px 4%;
+    position: relative;
+    overflow: hidden;
+    /* Forzamos renderizado por hardware */
+    transform: translateZ(0);
+}
+
+
+/* LA REJILLA (Simplificada para fluidez) */
+
+.epic-moments-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Quitamos el degradado oscuro extra y los filtros */
+    background-image: linear-gradient(rgba(255, 0, 60, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 60, 0.08) 1px, transparent 1px), url('https://i.pinimg.com/1200x/44/2c/c3/442cc3a4e7f3363c130f6cdc033f10b5.jpg');
+    background-size: 50px 50px, 50px 50px, cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Mantenemos el efecto de profundidad */
+    /* Animación ultra ligera: Solo opacidad */
+    animation: gridBreath 5s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 1;
+    /* Hardware acceleration */
+    will-change: opacity;
+}
+
+@keyframes gridBreath {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.epic-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* --- GRID DE CITAS --- */
+
+.quotes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    /* Mejora el scroll en móviles */
+    perspective: 1000px;
+}
+
+
+/* --- TARJETA OPTIMIZADA --- */
+
+.quote-card {
+    flex: 1 1 350px;
+    max-width: 450px;
+    background: rgba(15, 15, 15, 0.6);
+    /* Reducimos el blur si notas lag, 8px es el punto dulce */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 50px 35px 35px;
+    position: relative;
+    /* Curva de velocidad más "snap" (rápida al inicio) */
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, border-color 0.3s ease;
+    clip-path: polygon(8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%, 0 8%);
+    will-change: transform;
+    /* Avisa al navegador que esto va a moverse */
+}
+
+.quote-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    border-color: rgba(255, 0, 60, 0.6);
+    background: rgba(25, 10, 10, 0.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --- TEXTO Y AUTOR --- */
+
+.quote-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.3rem;
+    color: #fff;
+    line-height: 1.4;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.quote-author {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    color: #ff003c;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: block;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 700;
+}
+
+
+/* --- DETALLE DE ENERGÍA (Borde Izquierdo) --- */
+
+.quote-card::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 0;
+    width: 2px;
+    height: 60%;
+    background: #ff003c;
+    box-shadow: 0 0 8px #ff003c;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+}
+
+.quote-card:hover::after {
+    height: 100%;
+    top: 0;
+    opacity: 1;
+}
+
+
+/* --- MEDIA QUERIES --- */
+
+@media (max-width: 768px) {
+    .quote-card {
+        flex: 1 1 100%;
+        /* Quitamos blur en móviles si el procesador es lento */
+        backdrop-filter: none;
+        background: rgba(20, 20, 20, 0.9);
+    }
+}

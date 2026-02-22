@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap');
+
+/* --- CONTENEDOR MAESTRO --- */
+
+.abilities-section-premium {
+    width: 100%;
+    background: radial-gradient(circle at center, #0f0f0f 0%, #050505 100%);
+    padding: 100px 5%;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: #fff;
+}
+
+.abilities-section-premium .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    letter-spacing: 10px;
+    margin-bottom: 80px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.abilities-section-premium .section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: #ff003c;
+    margin: 20px auto;
+    box-shadow: 0 0 15px #ff003c;
+}
+
+
+/* --- GRID FLEXIBLE --- */
+
+.abilities-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+
+/* --- TARJETA PREMIUM --- */
+
+.ability-card-premium {
+    flex: 1 1 400px;
+    /* Se expande pero mantiene un mínimo */
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 50px 40px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    backdrop-filter: blur(10px);
+    clip-path: polygon(0 0, 90% 0, 100% 10%, 100% 100%, 10% 100%, 0 90%);
+    /* Corte asimétrico */
+}
+
+
+/* Línea de Escaneo (Efecto Visual) */
+
+.ability-card-premium::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(255, 0, 60, 0.1), transparent);
+    transition: 0s;
+    pointer-events: none;
+}
+
+.ability-card-premium:hover::before {
+    top: 100%;
+    transition: 1s linear;
+}
+
+.ability-card-premium:hover {
+    transform: scale(1.03);
+    border-color: #ff003c;
+    background: rgba(255, 0, 60, 0.05);
+    box-shadow: 0 0 40px rgba(255, 0, 60, 0.2);
+}
+
+
+/* --- ICONOS --- */
+
+.ability-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 30px;
+    border: 2px solid #ff003c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+/* --- TEXTOS --- */
+
+.ability-card-premium h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-left: 4px solid #ff003c;
+    padding-left: 15px;
+}
+
+.ability-card-premium p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    transition: 0.3s;
+}
+
+.ability-card-premium:hover p {
+    color: #fff;
+}
+
+
+/* Resaltado de categorías */
+
+.ability-card-premium br+b,
+.ability-card-premium br+strong {
+    color: #ff003c;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+
+/* =============================================
+   SISTEMA RESPONSIVE: ABILITIES PREMIUM
+   ============================================= */
+
+
+/* 1. AJUSTES PARA PANTALLAS 4K (Desde 2500px) */
+
+@media (min-width: 2500px) {
+    .abilities-section-premium {
+        padding: 150px 10%;
+    }
+    .abilities-grid {
+        gap: 60px;
+    }
+    .ability-card-premium {
+        flex: 1 1 600px;
+        max-width: 800px;
+        padding: 80px 60px;
+    }
+    .ability-icon {
+        width: 100px;
+        height: 100px;
+        border-width: 4px;
+    }
+    .ability-card-premium h3 {
+        font-size: 3rem;
+        border-left-width: 8px;
+    }
+    .ability-card-premium p {
+        font-size: 1.8rem;
+    }
+}
+
+
+/* 2. TABLETS (Hasta 1100px) */
+
+@media (max-width: 1100px) {
+    .abilities-grid {
+        gap: 25px;
+    }
+    .ability-card-premium {
+        flex: 1 1 45%;
+        /* Dos columnas en tablets */
+        padding: 40px 30px;
+    }
+}
+
+
+/* 3. MÓVILES (Hasta 800px) */
+
+@media (max-width: 800px) {
+    .abilities-section-premium {
+        padding: 60px 20px;
+    }
+    .abilities-section-premium .section-title {
+        letter-spacing: 5px;
+        margin-bottom: 50px;
+    }
+    .ability-card-premium {
+        flex: 1 1 100%;
+        /* Una columna pura */
+        max-width: 100%;
+        padding: 35px 25px;
+        /* Suavizamos el clip-path para que no sea tan agresivo en pantallas angostas */
+        clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%);
+    }
+    .ability-card-premium h3 {
+        font-size: 1.5rem;
+    }
+    .ability-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 20px;
+    }
+}
+
+
+/* 4. MÓVILES ULTRA PEQUEÑOS (Hasta 400px) */
+
+@media (max-width: 400px) {
+    .abilities-section-premium .section-title {
+        font-size: 1.8rem;
+    }
+    .ability-card-premium {
+        /* Eliminamos el clip-path si la pantalla es demasiado pequeña para evitar recortes de texto */
+        clip-path: none;
+        border-radius: 5px;
+        border-right: 2px solid rgba(255, 0, 60, 0.3);
+        border-bottom: 2px solid rgba(255, 0, 60, 0.3);
+    }
+    .ability-card-premium h3 {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+    }
+}

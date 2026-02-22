@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Black | Comic Presentation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="contenedor-principal">
+
+        <header class="navbar-top">
+            <!-- Sección del Studio Ghibli Fest 2026 -->
+            <div class="ghibli-header">
+                <div class="logo">KEVIN BLACK</div>
+                <nav class="nav-menu">
+                    <a href="#">Inicio</a>
+                    <a href="#">Personajes</a>
+                    <a href="#">Temporadas</a>
+                    <a href="#">Resúmenes </a>
+                    <a href="#" class="active">TEMPORADA ACTUAL</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="main-bento-panel">
+            <div class="carousel-bg">
+                <div class="track">
+                    <img src="https://i.pinimg.com/1200x/60/78/24/607824432a9ed7ab3d2c3965b6d0940f.jpg" alt="1">
+                    <img src="img/bkacj.png" alt="2">
+                    <img src="https://i.pinimg.com/736x/30/f2/3b/30f23bdfeeb1054e1baa687192c54557.jpg" alt="">
+                    <img src="https://i.pinimg.com/736x/22/ef/b8/22efb8bc9b5692686e41748098899154.jpg" alt="1-rep">
+                </div>
+            </div>
+
+            <div class="vignette-bottom"></div>
+
+            <div class="content-overlay">
+                <span class="tag-fase">ORIGINS: FASE 1</span>
+                <h1 class="glitch-title" data-text="KEVIN BLACK">KEVIN BLACK</h1>
+                <p class="description">
+                    El origen de Kevin Black, un joven con habilidades extraordinarias que lucha por descubrir su
+                    destino contra <strong>Veroz</strong>.
+                </p>
+                <div class="btn-group">
+                    <button class="btn-primary">EMPEZAR LECTURA</button>
+                    <button class="btn-secondary-glass">COMIC</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del protagonista -->
+
+        <div class="char-wrapper">
+            <div class="bg-overlay-text">VOID</div>
+
+            <main class="char-container-premium">
+                <section class="visual-frame">
+                    <div class="scanner-container">
+                        <div class="scan-line"></div>
+                        <div class="scan-glow"></div>
+
+                        <img src="img/6temporada.png" alt="Kevin Black" class="character-img">
+
+                        <div class="hud-corner top-left"></div>
+                        <div class="hud-corner bottom-right"></div>
+                    </div>
+
+                    <div class="rank-badge">
+                        <span class="rank-label">THREAT LEVEL</span>
+                        <span class="rank-value">GOD-TIER</span>
+                    </div>
+                </section>
+
+                <section class="data-frame">
+                    <div class="title-section">
+                        <div class="meta-data">
+                            <span class="id">ID: KB-001 // ORIGIN: KAL</span>
+                            <div class="red-divider"></div>
+                        </div>
+                        <h1>KEVIN <span class="hollow">BLACK</span></h1>
+                        <p class="role-tag">PROTAGONISTA | MULTIVERSE ANOMALY</p>
+                    </div>
+
+                    <div class="biography-box">
+                        <div class="box-label">ARCHIVE_BIOGRAPHY</div>
+                        <p>
+                            Kevin Black es el último sobreviviente de un linaje destinado a gobernar realidades.
+                            Guerrero, mago y portador del hacha legendaria, su existencia está ligada al
+                            <strong>colapso y renacimiento del multiverso</strong>.
+                        </p>
+                        <p class="sub-text">
+                            Desde el vacío absoluto, Kevin rompe el destino y crea un nuevo universo único. Los humanos
+                            lo veneran como una deidad. <strong>Él se niega a serlo.</strong>
+                        </p>
+                    </div>
+
+                    <div class="abilities-footer">
+                        <div class="ability-card">
+                            <div class="dot red"></div>
+                            <p class="circles-grid">PODER</p>
+                        </div>
+                        <div class="ability-card">
+                            <div class="dot red"></div>
+                            <p class="circles-grid">MAGIA</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <div class="characters-section">
+            <h2 class="section-title">PERSONAJES DE <span class="red-text">LA OBRA</span></h2>
+
+            <div class="circles-grid">
+                <div class="char-node" onclick="showCharacter('kevin')">
+                    <div class="char-circle">
+                        <img src="img/version.png" alt="Kevin Black">
+                        <div class="circle-scanner"></div>
+                    </div>
+                    <span class="circle-name">KEVIN BLACK</span>
+                </div>
+
+                <div class="char-node" onclick="showCharacter('cronos')">
+                    <div class="char-circle">
+                        <img src="img/CRONOS.jpeg" alt="CRNOS">
+                        <div class="circle-scanner"></div>
+                    </div>
+                    <span class="circle-name">CRONOS</span>
+                </div>
+
+                <div class="char-node" onclick="showCharacter('veroz')">
+                    <div class="char-circle">
+                        <img src="img/veroz.png" alt="Veroz">
+                        <div class="circle-scanner"></div>
+                    </div>
+                    <span class="circle-name">VEROZ</span>
+                </div>
+
+                <div class="char-node" onclick="showCharacter('kang')">
+                    <div class="char-circle">
+                        <img src="img/kang.png" alt="Kang">
+                        <div class="circle-scanner"></div>
+                    </div>
+                    <span class="circle-name">KANG</span>
+                </div>
+
+                <div class="char-node" onclick="showCharacter('skar')">
+                    <div class="char-circle">
+                        <img src="img/skar.png" alt="skar">
+                        <div class="circle-scanner"></div>
+                    </div>
+                    <span class="circle-name">SKAR</span>
+                </div>
+
+                <div class="char-node" onclick="showCharacter('kal')">
+                    <div class="char-circle">
+                        <img src="img/kal.png" alt="kal">
+                        <div class="circle-scanner"></div>
+                    </div>
+                    <span class="circle-name">KAL</span>
+                </div>
+
+                <div class="char-node" onclick="showCharacter('shadows')">
+                    <div class="char-circle">
+                        <img src="img/shadows.jpeg" alt="shadows">
+                        <div class="circle-scanner"></div>
+                    </div>
+                    <span class="circle-name">SHADOWS</span>
+                </div>
+            </div>
+
+            <div id="character-overlay" class="overlay">
+                <div id="dynamic-bg" class="overlay-bg-image"></div>
+
+                <div class="overlay-content">
+                    <button class="close-btn" onclick="hideCharacter()">✕ CERRAR</button>
+
+                    <div class="data-layout">
+                        <div class="visual-pane">
+                            <img id="display-img" src="" alt="Focus">
+                        </div>
+
+                        <div class="text-pane">
+                            <span id="display-id" class="data-id">EXPEDIENTE // 001</span>
+                            <h1 id="display-name">NAME</h1>
+                            <div class="red-line"></div>
+                            <p id="display-lore"></p>
+                            <div class="status-box">ESTADO : <span class="active-status">DETECTADO</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--poderes y habilidades-->
+
+        <section class="abilities-section-premium">
+            <h2 class="section-title">HABILIDADES & <span class="red-text">PODERES</span></h2>
+
+            <div class="abilities-grid">
+
+                <!-- Kevin Black -->
+                <div class="ability-card-premium">
+                    <div class="ability-icon energy-blast"></div>
+                    <h3>Kevin Black</h3>
+                    <p>
+                        Transformaciones: Neicroft, Segunda, Tercera y Cuarta Forma (Materia Divina).<br> Arma: Hacha
+                        ancestral.<br> Habilidades: Control elemental, magia avanzada, velocidad superior a la luz,
+                        capacidad de destruir realidades.<br> Especial:
+                        Mentor de Cronos y único capaz de derrotar a Veróz.
+                    </p>
+                </div>
+
+                <!-- Cronos -->
+                <div class="ability-card-premium">
+                    <div class="ability-icon flight"></div>
+                    <h3>Cronos</h3>
+                    <p>
+                        Transformación: Neicroft del Dolor (cabeza de fuego amarillo).<br> Habilidades: Control parcial
+                        de las Rocas del Poder, fuerza sobrehumana, capacidad de derrotar a Skar.<br> Especial:
+                        Protector de la Tierra y discípulo de Kevin.
+                    </p>
+                </div>
+
+                <!-- Kang -->
+                <div class="ability-card-premium">
+                    <div class="ability-icon telekinesis"></div>
+                    <h3>Kang</h3>
+                    <p>
+                        Transformaciones: Storm Breaker, Neicroft (líneas azules en los ojos).<br> Habilidades: Maestro
+                        estratega, velocidad y fuerza sobrehumanas, control limitado de elementos, formación de
+                        ejércitos multiversales.<br> Especial: Sacrificio
+                        para debilitar a Veróz, sello de poder del portal.
+                    </p>
+                </div>
+
+                <!-- Veróz -->
+                <div class="ability-card-premium">
+                    <div class="ability-icon energy-shield"></div>
+                    <h3>Veróz</h3>
+                    <p>
+                        Transformación: Cuarta Forma (Materia Oscura).<br> Habilidades: Manipulación del espacio-tiempo
+                        y multiverso, control mental, velocidad y fuerza sobrehumanas, capacidad de destruir
+                        universos.<br> Especial: Antagonista principal
+                        y reflejo de lo que Kevin podría haber sido.
+                    </p>
+                </div>
+
+                <!-- Skar -->
+                <div class="ability-card-premium">
+                    <div class="ability-icon sword"></div>
+                    <h3>Skar</h3>
+                    <p>
+                        Transformación: Forma máxima con la Necroespada.<br> Arma: Necroespada (capaz de destruir
+                        galaxias teóricamente).<br> Habilidades: Experto en combate cuerpo a cuerpo y mágico,
+                        manipulación del destino.<br> Especial: Amigo leal
+                        de Kal y enemigo/aliado de la familia Black.
+                    </p>
+                </div>
+
+                <!-- Shadows -->
+                <div class="ability-card-premium">
+                    <div class="ability-icon shadow-magic"></div>
+                    <h3>Shadows</h3>
+                    <p>
+                        Habilidades: Creación de Veróz y Skar, control del Reino de las Sombras, guía y mentor de
+                        Kevin.<br> Especial: Rey del vacío y del Reino de las Sombras, responsable de la historia
+                        completa de Kevin Black.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección de historia y línea de tiempo -->
+
+        <section class="lore-master-container">
+            <div class="synopsis-wrapper">
+                <div class="red-accent-bar"></div>
+                <div class="synopsis-content">
+                    <h2 class="main-title">HISTORIA <span class="hollow-text">DETALLADA DE LA OBRA</span></h2>
+                    <div class="text-flex">
+                        <p>
+                            En un multiverso condenado por profecías y guerras infinitas, <strong>Kevin Black</strong>
+                            nace como la última variante viva de un linaje destinado a desaparecer. Hijo de
+                            <strong>Kal</strong> y medio hermano de <strong>Kang</strong>,
+                            su existencia está ligada a la traición de <strong>Veróz</strong>, una versión alternativa
+                            de sí mismo que asesinó realidades enteras y manipuló a Kang hasta convertirlo en un
+                            conquistador de mundos y en el asesino de su propio
+                            padre.
+                        </p>
+
+                        <p>
+                            Kevin crece rodeado de visiones que anuncian su muerte, hasta que despierta el
+                            <strong>Neicroft</strong>, un poder que fractura su rostro como vidrio rojo y lo lanza a una
+                            guerra contra enemigos nacidos desde las sombras. En
+                            su camino se cruza con <strong>Skar</strong>, antiguo aliado de Kal, y con
+                            <strong>Cronos</strong>, hijo de Kang, a quien termina protegiendo como un verdadero padre.
+                            Para salvarlo, Kevin mata por primera vez a una diosa, cumpliendo
+                            una profecía que acelera la caída del multiverso.
+                        </p>
+
+                        <p>
+                            Tras entrenar en el Reino de las Sombras, Kevin libera a Kang del control de Veróz. Ambos
+                            hermanos se unen en la última guerra, pero Kang se sacrifica para debilitar a la amenaza
+                            original. Kevin alcanza su forma final de <strong>materia divina</strong> y se enfrenta a la
+                            <strong>materia oscura</strong> de Veróz, en un combate que destruye todas las realidades
+                            excepto la Tierra. Al derrotarlo incluso dentro de su propia mente, Kevin libera a sus
+                            variantes, toma el trono de
+                            Kal y crea un <strong>único nuevo universo</strong>, dejando a Cronos como héroe de la
+                            Tierra. Convertido en leyenda, Kevin observa su creación y se despide con una sonrisa:
+                            <em>“Hasta luego, Wohalo.”</em>
+                        </p>
+
+                        <p class="quote">
+                            "Una historia épica de destino roto, sacrificio y redención, donde el último de su linaje
+                            destruye el final… para que otros puedan tener un comienzo."
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-wrapper">
+                <h2 class="timeline-title">LÍNEA DE TIEMPO DE EVENTOS</h2>
+                <div class="timeline-flex">
+
+                    <div class="timeline-item">
+                        <div class="node">
+                            <div class="pulse-ring"></div>
+                        </div>
+                        <div class="event-data">
+                            <span class="event-date">FASE 01</span>
+                            <h3>Origen de Kevin Black</h3>
+                            <p>El nacimiento del último heredero, marcado por traición, profecías y la caída del reino
+                                de Kal.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="node"></div>
+                        <div class="event-data">
+                            <span class="event-date">FASE 02</span>
+                            <h3>El Despertar del Neicroft</h3>
+                            <p>El despertar del Neicroft, la muerte de una diosa y el inicio de la guerra que rompe
+                                realidades.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="node"></div>
+                        <div class="event-data">
+                            <span class="event-date">FASE 03</span>
+                            <h3>La Guerra del Multiverso</h3>
+                            <p>Hermanos reunidos, dioses caídos y un multiverso empezando a morir.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="node highlight"></div>
+                        <div class="event-data">
+                            <span class="event-date">FINAL</span>
+                            <h3>El Último Universo</h3>
+                            <p>La destrucción del multiverso, el nacimiento de un único mundo… y el adiós de una
+                                leyenda.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!--Galería / ilustraciones / fanart-->
+
+        <section class="gallery-section-premium">
+            <div class="gallery-header">
+                <h2 class="section-title">FRAGMENTOS DEL <span class="red-text">MULTIVERSO</span></h2>
+                <div class="gallery-info">
+                    <span class="data-tag">REGISTROS VISUALES</span>
+                    <div class="red-bar-small"></div>
+                </div>
+            </div>
+
+            <div class="gallery-grid-dynamic">
+                <div class="gallery-item-pro tall">
+                    <img src="img/maligno.jpg" alt="Kevin en el vacío">
+                    <div class="item-overlay">
+                        <span class="img-id">IMG_001</span>
+                        <h3>EL VACÍO ABSOLUTO</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item-pro">
+                    <img src="img/batalla.jpg" alt="Batalla">
+                    <div class="item-overlay">
+                        <span class="img-id">IMG_002</span>
+                        <h3>CONFRONTACIÓN</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item-pro">
+                    <img src="img/nueva historia.png" alt="Veroz">
+                    <div class="item-overlay">
+                        <span class="img-id">IMG_003</span>
+                        <h3>SOMBRA DE VEROZ</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item-pro wide">
+                    <img src="img/hacha.jpg" alt="Hacha">
+                    <div class="item-overlay">
+                        <span class="img-id">IMG_004</span>
+                        <h3>FILO LEGENDARIO</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item-pro">
+                    <img src="https://i.pinimg.com/1200x/d1/36/85/d136850bc5a5a999b29673afdd9dc683.jpg" alt="Mundos">
+                    <div class="item-overlay">
+                        <span class="img-id">IMG_005</span>
+                        <h3>REALIDAD FRACTURADA</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item-pro">
+                    <img src="img/kevin_black_16x9.png" alt="Kevin Black">
+                    <div class="item-overlay">
+                        <span class="img-id">IMG_006</span>
+                        <h3>EL RENACIMIENTO</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Frases de la historia-->
+        <section class="epic-moments-section">
+            <div class="epic-background"></div>
+            <div class="epic-content">
+                <h2 class="section-title">MOMENTOS ÉPICOS & <span class="red-text">CITAS</span></h2>
+
+                <div class="quotes-grid">
+                    <!-- Kevin Black -->
+                    <div class="quote-card">
+                        <p class="quote-text">"Hasta luego, Wohalo."</p>
+                        <span class="quote-author">— Kevin Black</span>
+                    </div>
+
+                    <div class="quote-card">
+                        <p class="quote-text">"Todo el mundo quiere que mi historia sea como debe ser, pero lo haré a mi
+                            manera."</p>
+                        <span class="quote-author">— Kevin Black</span>
+                    </div>
+
+                    <!-- Kang -->
+                    <div class="quote-card">
+                        <p class="quote-text">"Te quiero, hermano."</p>
+                        <span class="quote-author">— Kang</span>
+                    </div>
+                    <!-- Cronos -->
+                    <div class="quote-card">
+                        <p class="quote-text">"Aunque pierda un brazo, nunca perderé la esperanza de salvar a mi mundo."
+                        </p>
+                        <span class="quote-author">— Cronos</span>
+                    </div>
+
+                    <!-- Veróz -->
+                    <div class="quote-card">
+                        <p class="quote-text">"Todos caen ante el poder… incluso los héroes más grandes."</p>
+                        <span class="quote-author">— Veróz</span>
+                    </div>
+
+                    <!-- Skar -->
+                    <div class="quote-card">
+                        <p class="quote-text">"No soy enemigo… solo alguien que entendió demasiado tarde."</p>
+                        <span class="quote-author">— Skar</span>
+                    </div>
+
+                    <!-- Shadows -->
+                    <div class="quote-card">
+                        <p class="quote-text">"Todo comenzó en las sombras, y todo terminará en ellas."</p>
+                        <span class="quote-author">— Shadows</span>
+                    </div>
+
+
+                    <!-- Narrador -->
+                    <div class="quote-card">
+                        <p class="quote-text">"El nacimiento del último heredero marca el inicio de la leyenda."</p>
+                        <span class="quote-author">— Narrador</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero-monitor">
+            <div class="monitor-overlay"></div>
+            <div class="hero-bg" id="heroBg"></div>
+
+            <div class="hero-content">
+                <div class="location-tag">
+                    <i class="icon-loc"></i> Historias de Kevin Black y sus orígenes
+                </div>
+                <h1 id="mainTitle">CRONOLOGIA DE KEVIN BLACK</h1>
+                <p id="mainDesc">El inicio de la leyenda del último guardián.</p>
+
+                <a id="btnDinamico" href="https://kevin-ochoa-correa.github.io/temporada1" target="_blank"
+                    style="text-decoration: none;">
+                    <button class="btn-primary" style="cursor: pointer; margin: 20px 0;">EMPEZAR LECTURA</button>
+                </a>
+
+                <div class="season-carousel">
+                    <div class="poster-card active"
+                        onclick="updateDisplay(this, 'Kevin Black: From Zero', 'El origen de su glorioso proposito, la primera aparición de Veroz y enfrentamiento que desmantelo el tiempo y cambiando la historia de su propio destino.', 'img/bkacj.png', 'http://kevin-ochoa-correa.github.io/temporada1')">
+                        <img src="img/1temporada.jpeg" alt="S1">
+                        <span>TEMPORADA 1</span>
+                    </div>
+
+                    <div class="poster-card"
+                        onclick="updateDisplay(this, 'Web of Shadows', 'La historia cuenta la aventura de Kevin en la adaptacion con la humanidad en busqueda de un trabajo y Shadows conoce a kevin y le enseña El Reino de la Sombras, pero aparece unas de las creaciones y mutaciones de kang llamado Prototype, y con la sangre de kevin junfatis y al final en la escena post creditos aparece Kang el hermano de Kevin Black', 'img/2temporada.jpg', 'http://kevin-ochoa-correa.github.io/temporada2')">
+                        <img src="img/2temporada.jpg" alt="S2">
+                        <span>TEMPORADA 2</span>
+                    </div>
+
+                    <div class="poster-card"
+                        onclick="updateDisplay(this, 'A Lihgt In The Woods', 'Cronos aparece por primera vez en la historia, haca cuenta la historia de los titanes y kevin habla con kal, y el primer enfrentamiento contra kang.', 'img/3temporada.jpg', 'http://kevin-ochoa-correa.github.io/temporada3')">
+                        <img src="img/3temporada.jpg" alt="S3">
+                        <span>TEMPORADA 3</span>
+                    </div>
+
+                    <div class="poster-card"
+                        onclick="updateDisplay(this, 'The Sound of Magic', 'Kevin aprende a dominar la magia y protegera la tierra contra el hijo de Skar y el compañerismo que tiene con Cronos, y enfrentaron a Skar King  y salvando a la amiga de Kevin Black.', 'img/4temporada.jpeg', 'http://kevin-ochoa-correa.github.io/temporada4')">
+                        <img src="img/4temporada.jpeg" alt="S4">
+                        <span>TEMPORADA 4</span>
+                    </div>
+
+                    <div class="poster-card"
+                        onclick="updateDisplay(this, 'the defense of the provius world', 'Esta temporada cambia a las otras, ya que esta habla de los portales universales y los enemigos que enfrentara en el futuro y la protección con Cronos, que hizo asesinar a caguya la esposa de Skar King y las creacion de un enemigo que en el futuro enfrentara llamado cael white, creación Humana.', 'img/5temporada.jpg', 'http://kevin-ochoa-correa.github.io/temporada5')">
+                        <img src="img/5temporada.jpg" alt="S5">
+                        <span>TEMPORADA 5</span>
+                    </div>
+
+                    <div class="poster-card"
+                        onclick="updateDisplay(this, 'Hollow of Kang', 'Kevin conoce al amor de su vida y le ayudara a controlar la magia de thalia, y el segundo enfrentamiento de kang haciendo que entre razon con su hermano y la despedida de un compañero de la saga de Kang.', 'img/6temporada.png', 'http://kevin-ochoa-correa.github.io/temporada6')">
+                        <img src="img/6temporada.png" alt="S6">
+                        <span>TEMPORADA 6</span>
+                    </div>
+
+                    <div class="poster-card"
+                        onclick="updateDisplay(this, 'Forever', 'Kevin domina los cuatro elementos y ayuda el bosque de bosnia a sanarlo y la union de los seres vivos con kevin confiando en el y con el enfrentamiento contra cael white.', 'img/7temporada.png', 'http://kevin-ochoa-correa.github.io/temporada7')">
+                        <img src="img/7temporada.png" alt="S7">
+                        <span>TEMPORADA 7</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--trivia-->
+        <section class="trivia-section">
+            <h2 class="section-title">TRIVIA & <span class="red-text">CURIOSIDADES</span></h2>
+
+            <div class="trivia-grid">
+
+                <div class="trivia-card">
+                    <h3>El origen de Shadows</h3>
+                    <p>Shadows es el responsable de la creación de Veroz y Skar, y al final entrega sus poderes a Kevin
+                        antes de morir, destruyendo el Reino de las Sombras.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>El poder de Skar</h3>
+                    <p>Skar forjó la Necroespada, capaz de destruir galaxias teóricamente, y fue amigo leal de Kal antes
+                        de enfrentarse a Kevin.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>La profecía del Neicroft</h3>
+                    <p>Kevin, Kang y Cronos son los únicos capaces de dominar el Neicroft, cada uno con una forma
+                        distinta: rojo, azul y amarillo, respectivamente.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>El sacrificio de Kang</h3>
+                    <p>Kang se sacrifica en la batalla final debilitando a Veróz y permitiendo que Kevin sobreviva para
+                        salvar el multiverso.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>Cronos, héroe de la Tierra</h3>
+                    <p>Cronos, hijo de Kang, protege la Tierra y se convierte en leyenda, dejando una estatua que
+                        simboliza su heroísmo en la nueva era.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>Veróz y el multiverso</h3>
+                    <p>Veróz es la amenaza final que manipula la mente de Kang, destruye universos enteros y representa
+                        lo que Kevin podría haber sido si se dejara consumir por el poder.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>El legado de Kal</h3>
+                    <p>Kal, creador del Reino de las Sombras, guía a Kevin a través de Shadows sin darse cuenta de que
+                        Shadows es más viejo que él.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>El trono del multiverso</h3>
+                    <p>Kevin finalmente toma el trono y crea un único universo después de que la batalla final
+                        destruyera todas las demás realidades.</p>
+                </div>
+
+                <div class="trivia-card">
+                    <h3>Interacciones legendarias</h3>
+                    <p>Kevin, Kang y Cronos forman un trío épico que casi destruye a Veróz, alterando el destino
+                        predestinado de los universos.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!--community section-->
+
+        <section class="social-command-center">
+            <div class="hud-main-frame">
+                <div class="hud-corner top-left"></div>
+                <div class="hud-corner bottom-right"></div>
+
+                <div class="hud-header">
+                    <span class="online-indicator"></span>
+                    <h2>SYSTEM_CONNECT / <span class="cyan-text">COMMUNITY</span></h2>
+                </div>
+
+                <div class="social-grid-v2">
+                    <div class="social-box discord-v2">
+                        <div class="box-icon"><i class="fab fa-discord"></i></div>
+                        <div class="box-content">
+                            <h4>DISCORD</h4>
+                            <p>Unete al servidor</p>
+                        </div>
+                        <a href="#" class="follow-btn">JOIN</a>
+                    </div>
+
+                    <div class="social-box instagram-v2">
+                        <div class="box-icon"><i class="fab fa-instagram"></i></div>
+                        <div class="box-content">
+                            <h4>INSTAGRAM</h4>
+                            <p>@kevin.ochoa.correa</p>
+                        </div>
+                        <a href="#" class="follow-btn">FOLLOW</a>
+                    </div>
+
+                    <div class="social-box youtube-v2">
+                        <div class="box-icon"><i class="fab fa-youtube"></i></div>
+                        <div class="box-content">
+                            <h4>YOUTUBE</h4>
+                            <p>Ve videos y Adelantos</p>
+                        </div>
+                        <a href="#" class="follow-btn">WATCH</a>
+                    </div>
+
+                    <div class="social-box twitter-v2">
+                        <div class="box-icon"><i class="fa-brands fa-x-twitter"></i></div>
+                        <div class="box-content">
+                            <h4>X / TWITTER</h4>
+                            <p>Quick Updates & Intel</p>
+                        </div>
+                        <a href="#" class="follow-btn">FOLLOW</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+
+        <footer class="epic-footer">
+            <div class="footer-overlay"></div>
+
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2 class="glitch-text" data-text="KEVIN BLACK">KEVIN<span>BLACK</span></h2>
+                    <p class="subtitle">THE LAST GUARDIAN LEGACY</p>
+                </div>
+
+                <div class="footer-divider">
+                    <div class="line"></div>
+                    <div class="diamond"></div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="copyright">
+                        <p>&copy; 2026 KEVIN DAVID OCHOA CORREA. Todos los derechos reservados.</p>
+                        <p>&copy; Kevin Black para Siempre</p>
+                    </div>
+
+                    <div class="system-status">
+                        <span class="code">Estado: <span class="cyan-text">Estable</span></span>
+                        <span class="code">VERSION: <span class="red-text">2.0.5</span></span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="js/link.js"></script>
+    <script src="js/nacimiento.js"></script>
+    <script src="js/js.js"></script>
+</body>
+
+</html>

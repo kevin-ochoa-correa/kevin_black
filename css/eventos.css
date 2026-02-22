@@ -1,0 +1,326 @@
+:root {
+    --red: #ff003c;
+    --dark: #0a0a0a;
+    --gray-ui: rgba(255, 255, 255, 0.05);
+}
+
+
+/* Contenedor que ocupa todo el ancho */
+
+.lore-master-container {
+    width: 100%;
+    background-color: var(--dark);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* --- SECCIÓN SINOPSIS --- */
+
+.synopsis-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 400px;
+    background: linear-gradient(90deg, #0a0a0a 0%, #151515 100%);
+    border-bottom: 1px solid var(--gray-ui);
+}
+
+.red-accent-bar {
+    width: 10px;
+    background: var(--red);
+    box-shadow: 0 0 20px var(--red);
+}
+
+.synopsis-content {
+    flex: 1;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main-title {
+    font-size: 4rem;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 40px;
+    letter-spacing: -2px;
+}
+
+.hollow-text {
+    color: transparent;
+    -webkit-text-stroke: 1px white;
+}
+
+.text-flex {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.text-flex p {
+    flex: 1;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin: 0;
+}
+
+.quote {
+    border-left: 3px solid var(--red);
+    padding-left: 20px;
+    font-style: italic;
+    color: var(--red) !important;
+}
+
+
+/* --- SECCIÓN TIMELINE (Horizontal Flex) --- */
+
+.timeline-wrapper {
+    width: 100%;
+    padding: 100px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timeline-title {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 60px;
+    letter-spacing: 5px;
+    opacity: 0.5;
+}
+
+.timeline-flex {
+    display: flex;
+    width: 100%;
+    padding: 0 50px;
+    justify-content: space-around;
+    position: relative;
+}
+
+
+/* Línea conectora de fondo */
+
+.timeline-flex::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50px;
+    right: 50px;
+    height: 2px;
+    background: var(--gray-ui);
+    z-index: 1;
+}
+
+.timeline-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    z-index: 2;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.node {
+    width: 40px;
+    height: 40px;
+    background: #1a1a1a;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    margin-bottom: 30px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.node.highlight {
+    background: var(--red);
+    box-shadow: 0 0 20px var(--red);
+}
+
+.event-date {
+    color: var(--red);
+    font-weight: bold;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.event-data h3 {
+    font-size: 1.4rem;
+    margin: 10px 0;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.event-data p {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+
+/* Animación de pulso para el primer nodo */
+
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+
+/* Responsivo */
+
+@media (max-width: 1000px) {
+    .text-flex,
+    .timeline-flex {
+        flex-direction: column;
+    }
+    .timeline-flex::before {
+        display: none;
+    }
+    .timeline-item {
+        margin-bottom: 40px;
+    }
+}
+
+
+/* =============================================
+   SISTEMA RESPONSIVE LORE MASTER
+   ============================================= */
+
+
+/* 1. AJUSTES PARA PANTALLAS GRANDES (4K) */
+
+@media (min-width: 2500px) {
+    .synopsis-content {
+        padding: 120px 15%;
+        /* Centra más el contenido */
+    }
+    .main-title {
+        font-size: 8rem;
+    }
+    .text-flex p {
+        font-size: 1.8rem;
+        max-width: 900px;
+    }
+    .event-data h3 {
+        font-size: 2.5rem;
+    }
+    .event-data p {
+        font-size: 1.4rem;
+    }
+    .node {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+
+/* 2. AJUSTES PARA TABLETS (1024px a 768px) */
+
+@media (max-width: 1024px) {
+    .synopsis-content {
+        padding: 60px 40px;
+    }
+    .main-title {
+        font-size: 3rem;
+    }
+    .text-flex {
+        gap: 30px;
+    }
+}
+
+
+/* 3. MÓVILES Y TABLETS VERTICALES (Debajo de 800px) */
+
+@media (max-width: 800px) {
+    /* Sinopsis */
+    .synopsis-wrapper {
+        min-height: auto;
+    }
+    .synopsis-content {
+        padding: 50px 30px;
+    }
+    .main-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .text-flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+    /* Timeline Vertical (Corrección de diseño) */
+    .timeline-wrapper {
+        padding: 60px 20px;
+    }
+    .timeline-flex {
+        flex-direction: column;
+        padding: 0;
+        align-items: flex-start;
+        /* Alinea a la izquierda para la línea vertical */
+        margin-left: 20px;
+    }
+    /* Transformamos la línea de horizontal a vertical */
+    .timeline-flex::before {
+        display: block;
+        top: 0;
+        left: 20px;
+        /* Alineada con los nodos */
+        width: 2px;
+        height: 100%;
+        right: auto;
+    }
+    .timeline-item {
+        flex-direction: row;
+        /* Nodo a la izquierda, texto a la derecha */
+        text-align: left;
+        gap: 30px;
+        width: 100%;
+        padding: 0;
+        margin-bottom: 50px;
+    }
+    .node {
+        margin-bottom: 0;
+        flex-shrink: 0;
+        /* Que no se aplaste el círculo */
+    }
+    .event-data {
+        display: flex;
+        flex-direction: column;
+    }
+    .event-data h3 {
+        font-size: 1.2rem;
+        margin: 5px 0;
+    }
+}
+
+
+/* 4. MÓVILES PEQUEÑOS */
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    .red-accent-bar {
+        width: 5px;
+        /* Barra más delgada para no robar espacio */
+    }
+    .synopsis-content {
+        padding: 40px 20px;
+    }
+}
